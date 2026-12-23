@@ -1,4 +1,4 @@
-he platform should support businesses such as: - Retail shops and shopping malls - Supermarkets and grocery stores - Restaurants, cafés, and food outlets - Event venues and event-management companies - Warehouses and logistics businesses - Other businesses with changing staffing requirements
+The platform should support businesses such as: - Retail shops and shopping malls - Supermarkets and grocery stores - Restaurants, cafés, and food outlets - Event venues and event-management companies - Warehouses and logistics businesses - Other businesses with changing staffing requirements
 
 Businesses often experience changes in customer footfall depending on the day, time, and season. For example: - Weekday footfall may be lower, while weekends are busier. - Evening hours may require more employees than mornings or afternoons. - Festivals, holidays, sales, and special events can create temporary spikes in demand.
 
