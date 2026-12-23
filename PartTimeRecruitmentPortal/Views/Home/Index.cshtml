@@ -1,0 +1,62 @@
+﻿@model HomeIndexViewModel
+@{
+    ViewData["Title"] = "Find flexible part-time work";
+}
+
+<section class="hero">
+    <div class="container">
+        <p class="text-uppercase small mb-2">Part-time recruitment portal</p>
+        <h1 class="display-5">Find flexible work that fits your schedule.</h1>
+        <p class="lead mt-3">Shiftly helps local businesses hire extra staff for weekends, evenings, festivals, and busy sales periods, and helps people discover shifts that match their skills and availability.</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+            <a class="btn btn-accent btn-lg" asp-controller="Jobs" asp-action="Index">Find Part-Time Jobs</a>
+            <a class="btn btn-outline-light btn-lg" asp-controller="Account" asp-action="Register">Post a Job</a>
+        </div>
+        <p class="mt-4 mb-0">@Model.PublishedJobCount open @(Model.PublishedJobCount == 1 ? "role" : "roles") · @Model.EmployerCount approved @(Model.EmployerCount == 1 ? "business" : "businesses")</p>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="panel h-100">
+                <h2 class="h5">Weekend and evening shifts</h2>
+                <p class="mb-0 text-secondary">Browse roles built around busy evenings, weekends, and overnight cover.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="panel h-100">
+                <h2 class="h5">Seasonal demand</h2>
+                <p class="mb-0 text-secondary">Employers can publish short-term hiring for festivals, holidays, and sales.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="panel h-100">
+                <h2 class="h5">Clear matching</h2>
+                <p class="mb-0 text-secondary">Job seekers see a simple match score based on skills, availability, location, and preferred categories.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container pb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="section-title mb-0">Latest openings</h2>
+        <a asp-controller="Jobs" asp-action="Index">View all jobs</a>
+    </div>
+    @if (!Model.FeaturedJobs.Any())
+    {
+        <div class="empty-state">No published jobs yet. Check back soon or post the first vacancy.</div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var job in Model.FeaturedJobs)
+            {
+                <div class="col-md-6 col-xl-4">
+                    <partial name="_JobCard" model="job" />
+                </div>
+            }
+        </div>
+    }
+</section>

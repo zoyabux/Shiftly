@@ -1,0 +1,70 @@
+@model JobSeekerDashboardViewModel
+@{
+    ViewData["Title"] = "Job seeker dashboard";
+}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>Hello, @Model.FullName</h1>
+            <p class="mb-0">Profile completion: <strong>@Model.ProfileCompletion%</strong></p>
+        </div>
+        <a class="btn btn-primary" asp-action="Profile">Edit profile</a>
+    </div>
+    <div class="progress mb-4" role="progressbar" aria-valuenow="@Model.ProfileCompletion" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar" style="width:@Model.ProfileCompletion%"></div>
+    </div>
+
+    <h2 class="h4">Recommended jobs</h2>
+    @if (!Model.RecommendedJobs.Any())
+    {
+        <div class="empty-state mb-4">No matching jobs yet. Complete your skills and availability to improve recommendations.</div>
+    }
+    else
+    {
+        <div class="row g-3 mb-4">
+            @foreach (var job in Model.RecommendedJobs)
+            {
+                <div class="col-md-6 col-xl-4"><partial name="_JobCard" model="job" /></div>
+            }
+        </div>
+    }
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="panel">
+                <h2 class="h5">Recent applications</h2>
+                @if (!Model.RecentApplications.Any())
+                {
+                    <p class="text-secondary mb-0">You have not applied for any jobs yet.</p>
+                }
+                else
+                {
+                    <ul class="mb-0">
+                        @foreach (var item in Model.RecentApplications)
+                        {
+                            <li>@item.JobTitle · @item.Status</li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="panel">
+                <h2 class="h5">Upcoming shifts</h2>
+                @if (!Model.UpcomingShifts.Any())
+                {
+                    <p class="text-secondary mb-0">Selected shifts will appear here.</p>
+                }
+                else
+                {
+                    <ul class="mb-0">
+                        @foreach (var job in Model.UpcomingShifts)
+                        {
+                            <li>@job.Title · @job.WorkStartDate.ToString("dd MMM")</li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,92 @@
+@model JobEditViewModel
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Post a job" : "Edit job";
+}
+<div class="container py-4">
+    <h1>@ViewData["Title"]</h1>
+    <form asp-action="EditJob" method="post" class="panel">
+        <input type="hidden" asp-for="Id" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="row g-3">
+            <div class="col-md-8">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="JobCategoryId" class="form-label">Category</label>
+                <select asp-for="JobCategoryId" class="form-select">
+                    @foreach (var category in Model.Categories)
+                    {
+                        <option value="@category.Id">@category.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-12">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+            </div>
+            <div class="col-12">
+                <label asp-for="Responsibilities" class="form-label"></label>
+                <textarea asp-for="Responsibilities" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="col-12">
+                <label asp-for="EligibilityRequirements" class="form-label"></label>
+                <textarea asp-for="EligibilityRequirements" class="form-control" rows="2"></textarea>
+            </div>
+            <div class="col-md-4"><label asp-for="Vacancies" class="form-label"></label><input asp-for="Vacancies" class="form-control" /></div>
+            <div class="col-md-4"><label asp-for="Location" class="form-label"></label><input asp-for="Location" class="form-control" /></div>
+            <div class="col-md-4"><label asp-for="Address" class="form-label"></label><input asp-for="Address" class="form-control" /></div>
+            <div class="col-md-3"><label asp-for="WorkStartDate" class="form-label"></label><input asp-for="WorkStartDate" class="form-control" /></div>
+            <div class="col-md-3"><label asp-for="WorkEndDate" class="form-label"></label><input asp-for="WorkEndDate" class="form-control" /></div>
+            <div class="col-md-3"><label asp-for="ShiftStartTime" class="form-label"></label><input asp-for="ShiftStartTime" class="form-control" /></div>
+            <div class="col-md-3"><label asp-for="ShiftEndTime" class="form-label"></label><input asp-for="ShiftEndTime" class="form-control" /></div>
+            <div class="col-12">
+                <span class="form-label d-block">Work pattern</span>
+                <div class="d-flex flex-wrap gap-3">
+                    <label><input asp-for="PatternWeekday" /> Weekday</label>
+                    <label><input asp-for="PatternWeekend" /> Weekend</label>
+                    <label><input asp-for="PatternEvening" /> Evening</label>
+                    <label><input asp-for="PatternOvernight" /> Overnight</label>
+                    <label><input asp-for="PatternFestival" /> Festival</label>
+                    <label><input asp-for="PatternEvent" /> Event</label>
+                    <label><input asp-for="PatternFlexible" /> Flexible</label>
+                    <label><input asp-for="PatternSeasonal" /> Seasonal</label>
+                    <label><input asp-for="PatternHoliday" /> Holiday</label>
+                    <label><input asp-for="PatternSale" /> Sale</label>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="DemandReason" class="form-label"></label>
+                <select asp-for="DemandReason" class="form-select" asp-items="Html.GetEnumSelectList<DemandReason>()"></select>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="PayType" class="form-label"></label>
+                <select asp-for="PayType" class="form-select" asp-items="Html.GetEnumSelectList<PayType>()"></select>
+            </div>
+            <div class="col-md-2"><label asp-for="PayAmount" class="form-label"></label><input asp-for="PayAmount" class="form-control" /></div>
+            <div class="col-md-2"><label asp-for="Currency" class="form-label"></label><input asp-for="Currency" class="form-control" /></div>
+            <div class="col-md-4">
+                <label asp-for="ExperienceLevel" class="form-label"></label>
+                <select asp-for="ExperienceLevel" class="form-select" asp-items="Html.GetEnumSelectList<ExperienceLevel>()"></select>
+            </div>
+            @if (Model.EnableMinimumAge)
+            {
+                <div class="col-md-4"><label asp-for="MinimumAge" class="form-label"></label><input asp-for="MinimumAge" class="form-control" /></div>
+            }
+            <div class="col-md-4"><label asp-for="ApplicationDeadline" class="form-label"></label><input asp-for="ApplicationDeadline" class="form-control" /></div>
+            <div class="col-12">
+                <label class="form-label">Required skills</label>
+                <select asp-for="SelectedSkillIds" class="form-select" multiple size="8">
+                    @foreach (var skill in Model.Skills)
+                    {
+                        <option value="@skill.Id">@skill.Name</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <button class="btn btn-primary mt-3" type="submit">Save job</button>
+        <a class="btn btn-outline-navy mt-3" asp-action="Jobs">Back to listings</a>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,23 @@
+@model JobCardViewModel
+<article class="job-card">
+    <div class="d-flex justify-content-between gap-2">
+        <h3><a asp-controller="Jobs" asp-action="Details" asp-route-id="@Model.Id">@Model.Title</a></h3>
+        @if (Model.Match is not null)
+        {
+            <span class="match-pill">@Model.Match.Label · @Model.Match.Score%</span>
+        }
+    </div>
+    <div class="meta">@Model.BusinessName · @Model.Location</div>
+    <div class="meta">@Model.WorkStartDate.ToString("dd MMM") – @Model.WorkEndDate.ToString("dd MMM yyyy") · @Model.ShiftStartTime.ToString("HH:mm")–@Model.ShiftEndTime.ToString("HH:mm")</div>
+    <div><strong>@Model.Currency @Model.PayAmount.ToString("0.##")</strong> <span class="meta">@Model.PayType.ToString().ToLower() pay</span></div>
+    <div>
+        @foreach (var skill in Model.Skills.Take(4))
+        {
+            <span class="chip">@skill</span>
+        }
+    </div>
+    <div class="meta">Apply by @Model.ApplicationDeadlineUtc.ToLocalTime().ToString("dd MMM yyyy")</div>
+    <div class="mt-auto">
+        <a class="btn btn-primary btn-sm" asp-controller="Jobs" asp-action="Details" asp-route-id="@Model.Id">View details</a>
+    </div>
+</article>

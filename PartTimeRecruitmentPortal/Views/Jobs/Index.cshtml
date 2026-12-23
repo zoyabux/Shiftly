@@ -1,0 +1,120 @@
+@model JobSearchViewModel
+@{
+    ViewData["Title"] = "Browse jobs";
+}
+<div class="container py-4">
+    <h1>Browse part-time jobs</h1>
+    <p class="text-secondary">Filter by skill, location, date, shift, pay, and temporary demand periods.</p>
+    <div class="row g-4">
+        <div class="col-lg-3">
+            <form method="get" class="panel filter-panel">
+                <div class="mb-3">
+                    <label class="form-label" for="Keyword">Keyword</label>
+                    <input class="form-control" id="Keyword" name="Keyword" value="@Model.Keyword" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="SkillId">Skill</label>
+                    <select class="form-select" id="SkillId" name="SkillId">
+                        <option value="">Any skill</option>
+                        @foreach (var skill in Model.Skills)
+                        {
+                            <option value="@skill.Id" selected="@(Model.SkillId == skill.Id)">@skill.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="Location">Location</label>
+                    <input class="form-control" id="Location" name="Location" value="@Model.Location" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="CategoryId">Category</label>
+                    <select class="form-select" id="CategoryId" name="CategoryId">
+                        <option value="">Any category</option>
+                        @foreach (var category in Model.Categories)
+                        {
+                            <option value="@category.Id" selected="@(Model.CategoryId == category.Id)">@category.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="Date">Date</label>
+                    <input class="form-control" type="date" id="Date" name="Date" value="@Model.Date?.ToString("yyyy-MM-dd")" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="DayOfWeek">Day of week</label>
+                    <select class="form-select" id="DayOfWeek" name="DayOfWeek">
+                        <option value="">Any day</option>
+                        @foreach (DayOfWeek day in Enum.GetValues<DayOfWeek>())
+                        {
+                            <option value="@day" selected="@(Model.DayOfWeek == day)">@day</option>
+                        }
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="Shift">Shift</label>
+                    <select class="form-select" id="Shift" name="Shift" asp-for="Shift" asp-items="Html.GetEnumSelectList<ShiftPeriod>()"></select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="MinPay">Minimum pay</label>
+                    <input class="form-control" id="MinPay" name="MinPay" value="@Model.MinPay" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="MaxPay">Maximum pay</label>
+                    <input class="form-control" id="MaxPay" name="MaxPay" value="@Model.MaxPay" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="JobType">Job type</label>
+                    <select class="form-select" id="JobType" name="JobType">
+                        <option value="">Any type</option>
+                        <option value="@WorkPattern.Weekend" selected="@(Model.JobType == WorkPattern.Weekend)">Weekend</option>
+                        <option value="@WorkPattern.Evening" selected="@(Model.JobType == WorkPattern.Evening)">Evening</option>
+                        <option value="@WorkPattern.Seasonal" selected="@(Model.JobType == WorkPattern.Seasonal)">Seasonal</option>
+                        <option value="@WorkPattern.Festival" selected="@(Model.JobType == WorkPattern.Festival)">Festival</option>
+                        <option value="@WorkPattern.Event" selected="@(Model.JobType == WorkPattern.Event)">Event</option>
+                        <option value="@WorkPattern.Flexible" selected="@(Model.JobType == WorkPattern.Flexible)">Flexible / temporary</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="Sort">Sort</label>
+                    <select class="form-select" id="Sort" name="Sort">
+                        <option value="newest" selected="@(Model.Sort == "newest")">Newest</option>
+                        <option value="pay" selected="@(Model.Sort == "pay")">Pay</option>
+                        <option value="relevance" selected="@(Model.Sort == "relevance")">Relevance</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary w-100" type="submit">Search</button>
+            </form>
+        </div>
+        <div class="col-lg-9">
+            <p>@Model.TotalCount job(s) found</p>
+            @if (!Model.Jobs.Any())
+            {
+                <div class="empty-state">No jobs match these filters. Try a broader location or clear the skill filter.</div>
+            }
+            else
+            {
+                <div class="row g-4">
+                    @foreach (var job in Model.Jobs)
+                    {
+                        <div class="col-md-6">
+                            <partial name="_JobCard" model="job" />
+                        </div>
+                    }
+                </div>
+                @if (Model.TotalPages > 1)
+                {
+                    <nav class="mt-4" aria-label="Job results pages">
+                        <ul class="pagination">
+                            @for (var i = 1; i <= Model.TotalPages; i++)
+                            {
+                                <li class="page-item @(i == Model.Page ? "active" : "")">
+                                    <a class="page-link" href="?Keyword=@Model.Keyword&SkillId=@Model.SkillId&Location=@Model.Location&CategoryId=@Model.CategoryId&Date=@Model.Date&DayOfWeek=@Model.DayOfWeek&Shift=@Model.Shift&MinPay=@Model.MinPay&MaxPay=@Model.MaxPay&JobType=@Model.JobType&Sort=@Model.Sort&Page=@i">@i</a>
+                                </li>
+                            }
+                        </ul>
+                    </nav>
+                }
+            }
+        </div>
+    </div>
+</div>

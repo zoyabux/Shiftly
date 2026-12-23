@@ -1,0 +1,134 @@
+@model JobSeekerProfileViewModel
+@{
+    ViewData["Title"] = "Job seeker profile";
+}
+<div class="container py-4">
+    <h1>Your profile</h1>
+    <p>Completion: @Model.CompletionPercent%</p>
+    <form asp-action="Profile" method="post" enctype="multipart/form-data" class="panel mb-4">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        @if (!string.IsNullOrWhiteSpace(Model.ExistingPhotoPath))
+        {
+            <img src="@Model.ExistingPhotoPath" alt="Profile photo" class="rounded mb-3" style="width:96px;height:96px;object-fit:cover;" />
+        }
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="FullName" class="form-label"></label>
+                <input asp-for="FullName" class="form-control" />
+                <span asp-validation-for="FullName" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Phone" class="form-label"></label>
+                <input asp-for="Phone" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Location" class="form-label"></label>
+                <input asp-for="Location" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="DateOfBirth" class="form-label"></label>
+                <input asp-for="DateOfBirth" class="form-control" />
+            </div>
+            <div class="col-12">
+                <label asp-for="Bio" class="form-label"></label>
+                <textarea asp-for="Bio" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Photo" class="form-label">Profile photo</label>
+                <input asp-for="Photo" class="form-control" type="file" accept=".jpg,.jpeg,.png,.webp" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="PreferredLocationsText" class="form-label">Preferred locations</label>
+                <input asp-for="PreferredLocationsText" class="form-control" placeholder="Bengaluru, Mysuru" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Skills</label>
+                <select asp-for="SelectedSkillIds" class="form-select" multiple size="8">
+                    @foreach (var skill in Model.AvailableSkills)
+                    {
+                        <option value="@skill.Id">@skill.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Preferred categories</label>
+                <select asp-for="SelectedCategoryIds" class="form-select" multiple size="8">
+                    @foreach (var category in Model.AvailableCategories)
+                    {
+                        <option value="@category.Id">@category.Name</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <button class="btn btn-primary mt-3" type="submit">Save profile</button>
+    </form>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="panel">
+                <h2 class="h5">Education</h2>
+                <ul>
+                    @foreach (var item in Model.Education)
+                    {
+                        <li class="d-flex justify-content-between gap-2">
+                            <span>@item.Qualification, @item.Institution</span>
+                            <form asp-action="DeleteEducation" method="post"><input type="hidden" name="id" value="@item.Id" /><button class="btn btn-link btn-sm p-0">Remove</button></form>
+                        </li>
+                    }
+                </ul>
+                <form asp-action="AddEducation" method="post">
+                    <input class="form-control mb-2" name="Institution" placeholder="Institution" required />
+                    <input class="form-control mb-2" name="Qualification" placeholder="Qualification" required />
+                    <input class="form-control mb-2" name="FieldOfStudy" placeholder="Field of study" />
+                    <button class="btn btn-outline-navy btn-sm" type="submit">Add education</button>
+                </form>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="panel">
+                <h2 class="h5">Experience</h2>
+                <ul>
+                    @foreach (var item in Model.Experience)
+                    {
+                        <li class="d-flex justify-content-between gap-2">
+                            <span>@item.JobTitle, @item.Company</span>
+                            <form asp-action="DeleteExperience" method="post"><input type="hidden" name="id" value="@item.Id" /><button class="btn btn-link btn-sm p-0">Remove</button></form>
+                        </li>
+                    }
+                </ul>
+                <form asp-action="AddExperience" method="post">
+                    <input class="form-control mb-2" name="JobTitle" placeholder="Job title" required />
+                    <input class="form-control mb-2" name="Company" placeholder="Company" required />
+                    <textarea class="form-control mb-2" name="Description" placeholder="Description"></textarea>
+                    <button class="btn btn-outline-navy btn-sm" type="submit">Add experience</button>
+                </form>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="panel">
+                <h2 class="h5">Weekly availability</h2>
+                <ul>
+                    @foreach (var item in Model.Availabilities)
+                    {
+                        <li class="d-flex justify-content-between gap-2">
+                            <span>@item.DayOfWeek @item.StartTime.ToString("HH:mm")–@item.EndTime.ToString("HH:mm")</span>
+                            <form asp-action="DeleteAvailability" method="post"><input type="hidden" name="id" value="@item.Id" /><button class="btn btn-link btn-sm p-0">Remove</button></form>
+                        </li>
+                    }
+                </ul>
+                <form asp-action="AddAvailability" method="post">
+                    <select class="form-select mb-2" name="DayOfWeek">
+                        @foreach (DayOfWeek day in Enum.GetValues<DayOfWeek>())
+                        {
+                            <option value="@day">@day</option>
+                        }
+                    </select>
+                    <input class="form-control mb-2" type="time" name="StartTime" value="17:00" />
+                    <input class="form-control mb-2" type="time" name="EndTime" value="21:00" />
+                    <button class="btn btn-outline-navy btn-sm" type="submit">Add slot</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

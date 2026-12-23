@@ -1,0 +1,29 @@
+@model EmployerProfile
+@{
+    ViewData["Title"] = Model.BusinessName;
+}
+<div class="container py-4">
+    <h1>@Model.BusinessName</h1>
+    <p class="text-secondary">@Model.BusinessCategory?.Name · @Model.Location</p>
+    <div class="panel mb-4">
+        <p>@Model.Description</p>
+        @if (!string.IsNullOrWhiteSpace(Model.Website))
+        {
+            <p><a href="@Model.Website" rel="noopener noreferrer">@Model.Website</a></p>
+        }
+    </div>
+    <h2 class="h4">Open roles</h2>
+    @if (!Model.Jobs.Any())
+    {
+        <div class="empty-state">This business has no published jobs right now.</div>
+    }
+    else
+    {
+        <ul>
+            @foreach (var job in Model.Jobs)
+            {
+                <li><a asp-action="Details" asp-route-id="@job.Id">@job.Title</a> · @job.Location</li>
+            }
+        </ul>
+    }
+</div>

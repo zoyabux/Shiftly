@@ -1,0 +1,32 @@
+@model IReadOnlyList<Report>
+@{
+    ViewData["Title"] = "Reports";
+}
+<div class="container py-4">
+    <h1>Reports and complaints</h1>
+    @if (!Model.Any())
+    {
+        <div class="empty-state">No reports have been submitted.</div>
+    }
+    @foreach (var report in Model)
+    {
+        <div class="panel mb-3">
+            <p class="mb-1"><strong>@report.TargetType #@report.TargetId</strong> · @report.Status</p>
+            <p>@report.Reason</p>
+            <p class="text-secondary">@report.Details</p>
+            <p class="meta">Filed by @report.ReporterUser.Email on @report.CreatedAtUtc.ToLocalTime().ToString("dd MMM yyyy")</p>
+            <form asp-action="ResolveReport" method="post" class="row g-2">
+                <input type="hidden" name="id" value="@report.Id" />
+                <div class="col-md-3">
+                    <select name="status" class="form-select">
+                        <option value="@ReportStatus.InReview">In review</option>
+                        <option value="@ReportStatus.Resolved">Resolved</option>
+                        <option value="@ReportStatus.Dismissed">Dismissed</option>
+                    </select>
+                </div>
+                <div class="col-md-6"><input class="form-control" name="note" placeholder="Resolution note" /></div>
+                <div class="col-md-3"><button class="btn btn-primary w-100">Update</button></div>
+            </form>
+        </div>
+    }
+</div>

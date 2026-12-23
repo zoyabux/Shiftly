@@ -1,0 +1,70 @@
+@model IReadOnlyList<Job>
+@{
+    ViewData["Title"] = "My jobs";
+}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Job listings</h1>
+        <a class="btn btn-primary" asp-action="CreateJob">Post a job</a>
+    </div>
+    @if (!Model.Any())
+    {
+        <div class="empty-state">You have not posted any jobs yet.</div>
+    }
+    else
+    {
+        <div class="table-responsive panel">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr><th>Title</th><th>Status</th><th>Applicants</th><th>Deadline</th><th></th></tr>
+                </thead>
+                <tbody>
+                @foreach (var job in Model)
+                {
+                    <tr>
+                        <td>@job.Title</td>
+                        <td>@job.Status</td>
+                        <td>@job.Applications.Count</td>
+                        <td>@job.ApplicationDeadlineUtc.ToLocalTime().ToString("dd MMM yyyy")</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-navy" asp-action="EditJob" asp-route-id="@job.Id">Edit</a>
+                            <a class="btn btn-sm btn-outline-navy" asp-action="Applicants" asp-route-id="@job.Id">Applicants</a>
+                            @if (job.Status == JobStatus.Draft || job.Status == JobStatus.Paused)
+                            {
+                                <form asp-action="ChangeJobStatus" method="post" class="d-inline">
+                                    <input type="hidden" name="id" value="@job.Id" />
+                                    <input type="hidden" name="status" value="@JobStatus.Published" />
+                                    <button class="btn btn-sm btn-primary">Publish</button>
+                                </form>
+                            }
+                            @if (job.Status == JobStatus.Published)
+                            {
+                                <form asp-action="ChangeJobStatus" method="post" class="d-inline">
+                                    <input type="hidden" name="id" value="@job.Id" />
+                                    <input type="hidden" name="status" value="@JobStatus.Paused" />
+                                    <button class="btn btn-sm btn-outline-secondary">Pause</button>
+                                </form>
+                            }
+                            @if (job.Status is JobStatus.Published or JobStatus.Paused)
+                            {
+                                <form asp-action="ChangeJobStatus" method="post" class="d-inline">
+                                    <input type="hidden" name="id" value="@job.Id" />
+                                    <input type="hidden" name="status" value="@JobStatus.Closed" />
+                                    <button class="btn btn-sm btn-outline-secondary">Close</button>
+                                </form>
+                            }
+                            @if (job.Status == JobStatus.Draft)
+                            {
+                                <form asp-action="DeleteJob" method="post" class="d-inline" data-confirm="Delete this draft?">
+                                    <input type="hidden" name="id" value="@job.Id" />
+                                    <button class="btn btn-sm btn-outline-danger">Delete</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

@@ -1,0 +1,40 @@
+@model EmployerProfileViewModel
+@{
+    ViewData["Title"] = "Business profile";
+}
+<div class="container py-4" style="max-width: 760px;">
+    <h1>Business profile</h1>
+    <p>Approval status: <strong>@Model.ApprovalStatus</strong></p>
+    @if (!string.IsNullOrWhiteSpace(Model.ModerationNote))
+    {
+        <div class="alert alert-info">@Model.ModerationNote</div>
+    }
+    <form asp-action="Profile" method="post" class="panel">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="BusinessName" class="form-label"></label>
+            <input asp-for="BusinessName" class="form-control" />
+            <span asp-validation-for="BusinessName" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="BusinessCategoryId" class="form-label">Business category</label>
+            <select asp-for="BusinessCategoryId" class="form-select">
+                <option value="">Select a category</option>
+                @foreach (var category in Model.Categories)
+                {
+                    <option value="@category.Id">@category.Name</option>
+                }
+            </select>
+        </div>
+        <div class="mb-3"><label asp-for="Description" class="form-label"></label><textarea asp-for="Description" class="form-control" rows="4"></textarea></div>
+        <div class="mb-3"><label asp-for="Address" class="form-label"></label><input asp-for="Address" class="form-control" /></div>
+        <div class="mb-3"><label asp-for="Location" class="form-label"></label><input asp-for="Location" class="form-control" /></div>
+        <div class="mb-3"><label asp-for="ContactPerson" class="form-label"></label><input asp-for="ContactPerson" class="form-control" /></div>
+        <div class="mb-3"><label asp-for="ContactEmail" class="form-label"></label><input asp-for="ContactEmail" class="form-control" /></div>
+        <div class="mb-3"><label asp-for="Phone" class="form-label"></label><input asp-for="Phone" class="form-control" /></div>
+        <div class="mb-3"><label asp-for="Website" class="form-label"></label><input asp-for="Website" class="form-control" /></div>
+        <div class="mb-3"><label asp-for="SocialLink" class="form-label"></label><input asp-for="SocialLink" class="form-control" /></div>
+        <button class="btn btn-primary" type="submit">Save profile</button>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

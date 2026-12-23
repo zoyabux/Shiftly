@@ -1,0 +1,32 @@
+@model IReadOnlyList<ApplicationUser>
+@{
+    ViewData["Title"] = "Users";
+}
+<div class="container py-4">
+    <h1>Users</h1>
+    <div class="table-responsive panel">
+        <table class="table mb-0">
+            <thead><tr><th>Name</th><th>Email</th><th>Type</th><th>Active</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.FullName</td>
+                    <td>@user.Email</td>
+                    <td>@user.AccountType</td>
+                    <td>@(user.IsActive ? "Yes" : "No")</td>
+                    <td>
+                        @if (user.AccountType != AccountType.Admin)
+                        {
+                            <form asp-action="ToggleUser" method="post">
+                                <input type="hidden" name="id" value="@user.Id" />
+                                <button class="btn btn-sm btn-outline-navy">@(user.IsActive ? "Deactivate" : "Reactivate")</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

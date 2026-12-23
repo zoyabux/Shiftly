@@ -1,0 +1,24 @@
+@model IReadOnlyList<JobApplication>
+@{
+    ViewData["Title"] = "Applications";
+}
+<div class="container py-4">
+    <h1>Platform applications</h1>
+    <div class="table-responsive panel">
+        <table class="table mb-0">
+            <thead><tr><th>Job</th><th>Business</th><th>Applicant</th><th>Status</th><th>Applied</th></tr></thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Job.Title</td>
+                    <td>@item.Job.EmployerProfile.BusinessName</td>
+                    <td>@item.JobSeekerProfile.FullName</td>
+                    <td>@item.Status</td>
+                    <td>@item.AppliedAtUtc.ToLocalTime().ToString("dd MMM yyyy")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

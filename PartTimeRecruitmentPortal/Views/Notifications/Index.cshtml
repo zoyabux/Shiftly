@@ -1,0 +1,42 @@
+@model IReadOnlyList<Notification>
+@{
+    ViewData["Title"] = "Notifications";
+}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Notifications</h1>
+        <form asp-action="MarkAllRead" method="post">
+            <button class="btn btn-outline-navy btn-sm">Mark all as read</button>
+        </form>
+    </div>
+    @if (!Model.Any())
+    {
+        <div class="empty-state">You have no notifications yet.</div>
+    }
+    else
+    {
+        @foreach (var item in Model)
+        {
+            <div class="panel mb-2 @(item.IsRead ? "" : "border-success")">
+                <div class="d-flex justify-content-between gap-3">
+                    <div>
+                        <strong>@item.Title</strong>
+                        <p class="mb-1">@item.Message</p>
+                        <div class="meta">@item.CreatedAtUtc.ToLocalTime().ToString("dd MMM yyyy HH:mm")</div>
+                        @if (!string.IsNullOrWhiteSpace(item.LinkUrl))
+                        {
+                            <a href="@item.LinkUrl">Open</a>
+                        }
+                    </div>
+                    @if (!item.IsRead)
+                    {
+                        <form asp-action="MarkRead" method="post">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button class="btn btn-sm btn-outline-navy">Mark read</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        }
+    }
+</div>

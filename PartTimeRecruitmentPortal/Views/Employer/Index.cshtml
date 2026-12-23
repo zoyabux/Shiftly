@@ -1,0 +1,54 @@
+@model EmployerDashboardViewModel
+@{
+    ViewData["Title"] = "Employer dashboard";
+}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>@Model.BusinessName</h1>
+            <p class="mb-0">Account status: <strong>@Model.ApprovalStatus</strong></p>
+        </div>
+        <a class="btn btn-primary" asp-action="CreateJob">Post a new job</a>
+    </div>
+    @if (Model.ApprovalStatus != EmployerApprovalStatus.Approved)
+    {
+        <div class="alert alert-warning">Your business is waiting for administrator approval before jobs can be published.</div>
+    }
+    <div class="row g-3 mb-4">
+        <div class="col-md-3"><div class="stat-card"><div class="meta">Active jobs</div><div class="value">@Model.ActiveJobs</div></div></div>
+        <div class="col-md-3"><div class="stat-card"><div class="meta">Applicants</div><div class="value">@Model.TotalApplicants</div></div></div>
+        <div class="col-md-3"><div class="stat-card"><div class="meta">Vacancies filled</div><div class="value">@Model.VacanciesFilled</div></div></div>
+        <div class="col-md-3"><div class="stat-card"><div class="meta">Pending applications</div><div class="value">@Model.PendingApplications</div></div></div>
+    </div>
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="panel">
+                <h2 class="h5">Jobs needing attention</h2>
+                @if (!Model.JobsNeedingAttention.Any())
+                {
+                    <p class="text-secondary mb-0">Nothing needs attention right now.</p>
+                }
+                else
+                {
+                    <ul class="mb-0">
+                        @foreach (var job in Model.JobsNeedingAttention)
+                        {
+                            <li><a asp-action="Applicants" asp-route-id="@job.Id">@job.Title</a> · @job.Status</li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="panel">
+                <h2 class="h5">Recent listings</h2>
+                <ul class="mb-0">
+                    @foreach (var job in Model.RecentJobs)
+                    {
+                        <li><a asp-action="EditJob" asp-route-id="@job.Id">@job.Title</a> · @job.Status</li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

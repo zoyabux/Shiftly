@@ -1,0 +1,25 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin dashboard";
+}
+<div class="container py-4">
+    <h1>Admin dashboard</h1>
+    <div class="row g-3 mb-4">
+        <div class="col-md-3"><div class="stat-card"><div class="meta">Users</div><div class="value">@Model.TotalUsers</div></div></div>
+        <div class="col-md-3"><div class="stat-card"><div class="meta">Employers</div><div class="value">@Model.TotalEmployers</div></div></div>
+        <div class="col-md-3"><div class="stat-card"><div class="meta">Active jobs</div><div class="value">@Model.ActiveJobs</div></div></div>
+        <div class="col-md-3"><div class="stat-card"><div class="meta">Applications</div><div class="value">@Model.TotalApplications</div></div></div>
+        <div class="col-md-3"><div class="stat-card"><div class="meta">Pending employers</div><div class="value">@Model.PendingEmployers</div></div></div>
+        <div class="col-md-3"><div class="stat-card"><div class="meta">Open reports</div><div class="value">@Model.OpenReports</div></div></div>
+        <div class="col-md-3"><div class="stat-card"><div class="meta">Job seekers</div><div class="value">@Model.TotalJobSeekers</div></div></div>
+        <div class="col-md-3"><div class="stat-card"><div class="meta">Suspended jobs</div><div class="value">@Model.SuspendedJobs</div></div></div>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-outline-navy" asp-action="Users">Manage users</a>
+        <a class="btn btn-outline-navy" asp-action="Employers">Review employers</a>
+        <a class="btn btn-outline-navy" asp-action="Jobs">Moderate jobs</a>
+        <a class="btn btn-outline-navy" asp-action="Categories">Categories and skills</a>
+        <a class="btn btn-outline-navy" asp-action="Applications">Applications</a>
+        <a class="btn btn-outline-navy" asp-action="Reports">Reports</a>
+    </div>
+</div>

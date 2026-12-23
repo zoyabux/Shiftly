@@ -1,0 +1,7 @@
+bin/
+obj/
+.vs/
+*.user
+appsettings.Production.json
+wwwroot/uploads/profiles/*
+!wwwroot/uploads/profiles/.gitkeep

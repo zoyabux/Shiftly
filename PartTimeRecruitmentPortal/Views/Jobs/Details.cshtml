@@ -1,0 +1,89 @@
+@model JobDetailsViewModel
+@{
+    ViewData["Title"] = Model.Job.Title;
+    var job = Model.Job;
+}
+<div class="container py-4">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="panel">
+                <p class="meta mb-1">@job.JobCategory.Name</p>
+                <h1>@job.Title</h1>
+                <p><a asp-action="Employer" asp-route-id="@job.EmployerProfileId">@job.EmployerProfile.BusinessName</a> · @job.Location</p>
+                @if (Model.Match is not null)
+                {
+                    <div class="alert alert-info">
+                        <strong>@Model.Match.Label (@Model.Match.Score%)</strong>
+                        <ul class="mb-0 mt-2">
+                            @foreach (var factor in Model.Match.Factors)
+                            {
+                                <li>@factor</li>
+                            }
+                        </ul>
+                    </div>
+                }
+                <h2 class="h5">About the role</h2>
+                <p>@job.Description</p>
+                @if (!string.IsNullOrWhiteSpace(job.Responsibilities))
+                {
+                    <h2 class="h5">Responsibilities</h2>
+                    <p>@job.Responsibilities</p>
+                }
+                @if (!string.IsNullOrWhiteSpace(job.EligibilityRequirements))
+                {
+                    <h2 class="h5">Eligibility</h2>
+                    <p>@job.EligibilityRequirements</p>
+                }
+                <h2 class="h5">Required skills</h2>
+                <p>
+                    @foreach (var skill in job.RequiredSkills)
+                    {
+                        <span class="chip">@skill.Skill.Name</span>
+                    }
+                </p>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="panel mb-3">
+                <p><strong>Dates:</strong> @job.WorkStartDate.ToString("dd MMM yyyy") – @job.WorkEndDate.ToString("dd MMM yyyy")</p>
+                <p><strong>Shift:</strong> @job.ShiftStartTime.ToString("HH:mm") – @job.ShiftEndTime.ToString("HH:mm")</p>
+                <p><strong>Pay:</strong> @job.Currency @job.PayAmount.ToString("0.##") @job.PayType.ToString().ToLower()</p>
+                <p><strong>Vacancies:</strong> @job.Vacancies</p>
+                <p><strong>Demand:</strong> @job.DemandReason</p>
+                <p><strong>Deadline:</strong> @job.ApplicationDeadlineUtc.ToLocalTime().ToString("dd MMM yyyy HH:mm")</p>
+                @if (job.MinimumAge is int age)
+                {
+                    <p><strong>Minimum age:</strong> @age</p>
+                }
+                @if (Model.CanApply)
+                {
+                    <form asp-action="Apply" method="post">
+                        <input type="hidden" name="JobId" value="@job.Id" />
+                        <label class="form-label" for="CoverNote">Cover note (optional)</label>
+                        <textarea class="form-control mb-2" id="CoverNote" name="CoverNote" rows="3"></textarea>
+                        <button class="btn btn-primary w-100" type="submit">Apply now</button>
+                    </form>
+                }
+                else if (!string.IsNullOrWhiteSpace(Model.ApplyBlockReason))
+                {
+                    <div class="alert alert-secondary">@Model.ApplyBlockReason</div>
+                    @if (User.Identity?.IsAuthenticated != true)
+                    {
+                        <a class="btn btn-primary w-100" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Details", new { id = job.Id })">Log in to apply</a>
+                    }
+                }
+                @if (User.IsInRole(AppRoles.JobSeeker))
+                {
+                    <form asp-action="ToggleSave" method="post" class="mt-2">
+                        <input type="hidden" name="id" value="@job.Id" />
+                        <button class="btn btn-outline-navy w-100" type="submit">@(Model.IsSaved ? "Remove saved job" : "Save job")</button>
+                    </form>
+                }
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a class="d-inline-block mt-3" asp-action="Report" asp-route-targetType="@ReportTargetType.Job" asp-route-targetId="@job.Id">Report this listing</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>

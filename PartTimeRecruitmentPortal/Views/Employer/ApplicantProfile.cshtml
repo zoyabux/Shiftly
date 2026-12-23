@@ -1,0 +1,26 @@
+@model JobApplication
+@{
+    ViewData["Title"] = Model.JobSeekerProfile.FullName;
+    var profile = Model.JobSeekerProfile;
+}
+<div class="container py-4">
+    <h1>@profile.FullName</h1>
+    <p class="text-secondary">@profile.Location</p>
+    <div class="panel mb-3">
+        <p>@profile.Bio</p>
+        <h2 class="h5">Skills</h2>
+        <p>@foreach (var skill in profile.Skills) { <span class="chip">@skill.Skill.Name</span> }</p>
+        <h2 class="h5">Education</h2>
+        <ul>@foreach (var item in profile.Education) { <li>@item.Qualification, @item.Institution</li> }</ul>
+        <h2 class="h5">Experience</h2>
+        <ul>@foreach (var item in profile.Experience) { <li>@item.JobTitle, @item.Company</li> }</ul>
+        <h2 class="h5">Availability</h2>
+        <ul>@foreach (var item in profile.Availabilities) { <li>@item.DayOfWeek @item.StartTime.ToString("HH:mm")–@item.EndTime.ToString("HH:mm")</li> }</ul>
+        @if (!string.IsNullOrWhiteSpace(Model.CoverNote))
+        {
+            <h2 class="h5">Cover note</h2>
+            <p>@Model.CoverNote</p>
+        }
+    </div>
+    <a asp-action="Applicants" asp-route-id="@Model.JobId">Back to applicants</a>
+</div>

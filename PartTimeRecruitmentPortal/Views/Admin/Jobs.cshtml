@@ -1,0 +1,26 @@
+@model IReadOnlyList<Job>
+@{
+    ViewData["Title"] = "Moderate jobs";
+}
+<div class="container py-4">
+    <h1>Job listings</h1>
+    @foreach (var job in Model)
+    {
+        <div class="panel mb-3">
+            <h2 class="h5">@job.Title</h2>
+            <p class="meta">@job.EmployerProfile.BusinessName · @job.Status</p>
+            <form asp-action="ModerateJob" method="post" class="row g-2">
+                <input type="hidden" name="id" value="@job.Id" />
+                <div class="col-md-3">
+                    <select name="status" class="form-select">
+                        <option value="@JobStatus.Published">Approve / publish</option>
+                        <option value="@JobStatus.Suspended">Suspend</option>
+                        <option value="@JobStatus.Closed">Remove / close</option>
+                    </select>
+                </div>
+                <div class="col-md-6"><input class="form-control" name="note" placeholder="Note" /></div>
+                <div class="col-md-3"><button class="btn btn-primary w-100">Update</button></div>
+            </form>
+        </div>
+    }
+</div>

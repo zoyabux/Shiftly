@@ -1,0 +1,27 @@
+@model IReadOnlyList<EmployerProfile>
+@{
+    ViewData["Title"] = "Employers";
+}
+<div class="container py-4">
+    <h1>Employer accounts</h1>
+    @foreach (var employer in Model)
+    {
+        <div class="panel mb-3">
+            <h2 class="h5">@employer.BusinessName</h2>
+            <p class="meta">@employer.User.Email · @employer.Location · @employer.ApprovalStatus</p>
+            <form asp-action="ReviewEmployer" method="post" class="row g-2">
+                <input type="hidden" name="id" value="@employer.Id" />
+                <div class="col-md-3">
+                    <select name="status" class="form-select">
+                        @foreach (EmployerApprovalStatus status in Enum.GetValues<EmployerApprovalStatus>())
+                        {
+                            <option value="@status" selected="@(employer.ApprovalStatus == status)">@status</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-6"><input class="form-control" name="note" placeholder="Moderation note" value="@employer.ModerationNote" /></div>
+                <div class="col-md-3"><button class="btn btn-primary w-100">Save</button></div>
+            </form>
+        </div>
+    }
+</div>

@@ -1,0 +1,22 @@
+@model ReportInputViewModel
+@{
+    ViewData["Title"] = "Report a concern";
+}
+<div class="container py-4" style="max-width: 640px;">
+    <h1>Report a concern</h1>
+    <form asp-action="Report" method="post" class="panel">
+        <input type="hidden" asp-for="TargetType" />
+        <input type="hidden" asp-for="TargetId" />
+        <div class="mb-3">
+            <label asp-for="Reason" class="form-label"></label>
+            <input asp-for="Reason" class="form-control" />
+            <span asp-validation-for="Reason" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Details" class="form-label"></label>
+            <textarea asp-for="Details" class="form-control" rows="4"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Submit report</button>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

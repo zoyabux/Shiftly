@@ -1,0 +1,20 @@
+@model IReadOnlyList<JobCardViewModel>
+@{
+    ViewData["Title"] = "Saved jobs";
+}
+<div class="container py-4">
+    <h1>Saved jobs</h1>
+    @if (!Model.Any())
+    {
+        <div class="empty-state">You have not saved any jobs yet.</div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var job in Model)
+            {
+                <div class="col-md-6 col-xl-4"><partial name="_JobCard" model="job" /></div>
+            }
+        </div>
+    }
+</div>
